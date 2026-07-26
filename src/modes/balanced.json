@@ -1,0 +1,11 @@
+{
+  "name": "Balanced",
+  "description": "Blocks major advertising and known trackers while keeping websites compatible.",
+  "protection": {
+    "advertising": true,
+    "tracking": true,
+    "security": false,
+    "annoyances": false
+  }
+}
+

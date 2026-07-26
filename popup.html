@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 300px;  /* Reduced width */
+            padding: 0;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a90e2 0%, #50c5b7 100%);
+            color: white;
+            padding: 15px; /* Reduced padding */
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5em; /* Slightly reduced font size */
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            font-size: 0.8em; /* Reduced font size */
+        }
+
+        .content {
+            padding: 15px; /* Reduced padding */
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;  /* Reduced gap */
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f1f6f9 0%, #e0e6ed 100%);
+            padding: 10px;  /* Reduced padding */
+            border-radius: 8px;  /* Slightly smaller border radius */
+            text-align: center;
+        }
+
+        .stat-box.highlight {
+            background: linear-gradient(135deg, #a8d5e2 0%, #8ec9b7 100%);
+        }
+
+        .stat-number {
+            font-size: 1.4em; /* Reduced font size */
+            font-weight: bold;
+            color: #4a90e2;
+        }
+
+        .stat-box.highlight .stat-number {
+            color: #388e3c;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.7em; /* Reduced font size */
+            margin-top: 5px;
+        }
+
+        .toggle-section {
+            text-align: center;
+            margin: 15px 0;  /* Reduced margin */
+        }
+
+        .toggle-btn {
+            width: 100%;
+            padding: 12px;  /* Reduced padding */
+            border: none;
+            border-radius: 8px;
+            font-size: 1em; /* Reduced font size */
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.enabled {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+        }
+
+        .toggle-btn.disabled {
+            background: linear-gradient(135deg, #e57373 0%, #f44336 100%);
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .whitelist-section {
+            background: #f4f7f9;
+            padding: 12px;  /* Reduced padding */
+            border-radius: 8px;
+            margin-bottom: 12px;  /* Reduced margin */
+        }
+
+        .whitelist-domain {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;  /* Reduced margin */
+            word-break: break-all;
+            font-size: 0.85em; /* Reduced font size */
+        }
+
+        .whitelist-btn {
+            width: 100%;
+            padding: 10px;  /* Reduced padding */
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em; /* Slightly reduced font size */
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .whitelist-btn.active {
+            background: linear-gradient(135deg, #ffb74d 0%, #ff9800 100%);
+            color: white;
+        }
+
+        .whitelist-btn.inactive {
+            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+            color: white;
+        }
+
+        .action-buttons {
+            display: grid;
+            gap: 8px;  /* Reduced gap */
+        }
+
+        .action-btn {
+            padding: 10px;  /* Reduced padding */
+            border: none;
+            border-radius: 8px;
+            background: #9e9e9e;
+            color: white;
+            font-size: 0.95em; /* Reduced font size */
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #757575;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            text-align: center;
+            padding: 8px;  /* Reduced padding */
+            border-radius: 8px;
+            margin-top: 12px;  /* Reduced margin */
+            font-weight: bold;
+            font-size: 0.85em; /* Reduced font size */
+        }
+
+        .status.active {
+            background: #c8e6c9;
+            color: #388e3c;
+        }
+
+        .status.inactive {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .custom-rule {
+            margin-top: 15px;  /* Reduced margin */
+        }
+
+        .custom-rule input {
+            width: 100%;
+            padding: 8px;  /* Reduced padding */
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.85em; /* Reduced font size */
+            box-sizing: border-box;
+        }
+
+        .custom-rule button {
+            width: 100%;
+            margin-top: 8px;  /* Reduced margin */
+            padding: 8px;  /* Reduced padding */
+            background: linear-gradient(135deg, #4a90e2 0%, #50c5b7 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .features-list {
+            background: #f4f7f9;
+            padding: 12px;  /* Reduced padding */
+            border-radius: 8px;
+            margin-top: 12px;  /* Reduced margin */
+            font-size: 0.8em; /* Reduced font size */
+        }
+
+        .features-list h4 {
+            margin-bottom: 8px;  /* Reduced margin */
+            color: #4a90e2;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 4px 0;  /* Reduced padding */
+            color: #666;
+        }
+
+        .features-list li:before {
+            content: "✓ ";
+            color: #66bb6a;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ AdVoid</h1>
+        <p>Smart Ad Blocker</p>
+    </div>
+
+    <div class="content">
+        <div class="stats">
+            <div class="stat-box highlight">
+                <div class="stat-number" id="blockedToday">0</div>
+                <div class="stat-label">Today</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="adsBlocked">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="whitelistedCount">0</div>
+                <div class="stat-label">Whitelisted</div>
+            </div>
+        </div>
+
+        <div class="whitelist-section" id="whitelistSection">
+            <div class="whitelist-domain" id="currentDomain">Loading...</div>
+            <button class="whitelist-btn inactive" id="whitelistBtn">
+                ✅ Whitelist This Site
+            </button>
+        </div>
+
+        <div class="toggle-section">
+            <button class="toggle-btn enabled" id="toggleBtn">
+                ✅ Protection Enabled
+            </button>
+        </div>
+
+        <div class="status active" id="status">
+            🛡️ Active - Blocking ads and trackers
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn" id="resetBtn">🔄 Reset Statistics</button>
+            <button class="action-btn" id="exportBtn">📥 Export Settings</button>
+        </div>
+
+        <div class="custom-rule">
+            <input type="text" id="customPattern" placeholder="Add custom block pattern (e.g., *://example.com/*)">
+            <button id="addPatternBtn">➕ Add Pattern</button>
+        </div>
+
+        <div class="features-list">
+            <h4>🎯 What AdVoid Blocks:</h4>
+            <ul>
+                <li>Display ads & banners</li>
+                <li>Video ads & pre-rolls</li>
+                <li>Pop-ups & pop-unders</li>
+                <li>Tracking scripts</li>
+                <li>Social media trackers</li>
+                <li>Cookie consent banners</li>
+                <li>Crypto miners</li>
+                <li>Annoying overlays</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

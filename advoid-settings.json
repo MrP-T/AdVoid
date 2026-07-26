@@ -1,0 +1,16 @@
+{
+  "adsBlocked": 409,
+  "blockedToday": 26,
+  "enabled": true,
+  "whitelistedDomains": [
+    "www.coursera.org",
+    "www.ebay.co.uk",
+    "mail.proton.me",
+    "github.com",
+    "www.aftership.com",
+    "chatgpt.com",
+    "www.asda.com",
+    "newtab"
+  ],
+  "lastResetDate": "Sat Feb 21 2026"
+}

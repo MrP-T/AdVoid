@@ -1,0 +1,11 @@
+{
+  "name": "Fortress",
+  "description": "Maximum protection. Removes commercial elements, trackers, intrusive scripts and known threats.",
+  "protection": {
+    "advertising": true,
+    "tracking": true,
+    "security": true,
+    "annoyances": true
+  },
+  "aggressive": true
+}

@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.Rhistory
+.DS_Store
+.vscode/

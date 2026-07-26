@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AdVoid v2 Development",
+  "version": "2.0.0",
+  "description": "Development build of AdVoid privacy engine",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "webNavigation",
+    "webRequest"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "src/chrome/background-v2.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_title": "AdVoid v2"
+  }
+}
